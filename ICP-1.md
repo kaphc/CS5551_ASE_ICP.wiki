@@ -1,6 +1,7 @@
 All softwares are managed by [Chocolatey](https://chocolatey.org/) - package manager for Windows.
 
 Powershell scripts are used to run [installation](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-1/Source/install.ps1) and [verification](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-1/Source/verify.ps1) steps.
+
 ## Gitshell
 ### Installation:
 ```
