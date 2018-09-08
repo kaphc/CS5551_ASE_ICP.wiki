@@ -1,13 +1,12 @@
-##
+## Nutrition Calculator
+### Introduction
+* 
+### Objectives
+* To make an application using NUTRITIONIX[https://developer.nutritionix.com/]
+### Design and Implementation
 
-###Introduction
+### Output
 
-###Objectives
+### Issues/Limitations
 
-###Design and Implementation
-
-###Output
-
-###Issues/Limitations
-
-###Conclusion
+### Conclusion
