@@ -2,7 +2,7 @@
 ### Introduction
 * 
 ### Objectives
-* To make an application using [nutritionix] (https://developer.nutritionix.com/)
+* To make an application using [nutritionix](https://developer.nutritionix.com/)
 ### Design and Implementation
 
 ### Output
