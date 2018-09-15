@@ -182,7 +182,7 @@ public class TranslateActivity extends AppCompatActivity {
 ### Conclusion
 Thus created a android application to translate text from given language to target language.
 
-### Bonus-Questions
+## Bonus-Questions
 #### 1. Differentiate –Linear, Framed, Relative & Constrained layouts
 LinearLayout means you can align views one by one (vertically/ horizontally).
 RelativeLayout means based on relation of views from its parents and other views.
