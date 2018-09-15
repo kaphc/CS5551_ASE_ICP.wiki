@@ -1,5 +1,5 @@
 ## Android Translator
-BONUS QUESTIONS AND ANSWERS - [here](#Bonus-Questions)
+BONUS QUESTIONS AND ANSWERS - [Bonus-Questions](#Bonus-Questions)
 ### Introduction
 Created a android application to translate given word from any language to any language.
 ### Objectives
