@@ -12,51 +12,185 @@ Created a android application to translate given word from any language to any l
 * Designed a translate page to get input language name, target language name and text to be converted. Using [Yandex Translate](https://translate.yandex.com/developers) the translated text is shown to the user.
 * In addition, added logout functionality to direct translate page to login page 
 ### Screenshots
-#### Home Page
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-3/documentation/home_page.PNG)
-#### Result Page
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-3/documentation/output_page.PNG)
+#### Login Page
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-4/documentation/login_page.PNG)
+#### Example 1
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-4/documentation/input_example_1.PNG)
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-4/documentation/output_example_1.PNG)
+#### Example 2
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-4/documentation/input_example_2.PNG)
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-4/documentation/output_example_2.PNG)
+#### Example 3
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-4/documentation/input_example_3.PNG)
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-4/documentation/output_example_3.PNG)
 ### Video
-Link to code execution - [here](https://youtu.be/hgbbfbp4Tok)
+Link to code execution - [here](https://youtu.be/2v0PZV3QzTM)
 ### Code Snapshots
-#### index.html
+#### LoginActivity.js
 ```
-<div id="text_box">
-    <input type="text" class="form-control" placeholder="Product Name" id="food_name"
-           aria-label="Product Name" aria-describedby="basic-addon2">
-</div>
-<div class="input-group-append" ng-app="food_details" ng-controller="food_details_control"
-     id="get_food_details_button">
-    <button class="btn btn-outline-secondary" type="button"
-            ng-click="getFoodDetails();playProductName()">Search
-    </button>
-</div>
-```
-#### index.js
-```
-angular.module('food_details', []).controller('food_details_control', function ($scope, $http) {
-    $scope.getFoodDetails = function () {
-        let food_name = document.getElementById("food_name").value;
-        // API call to get calories and serving weight from nutrionix
-        $http.get('https://api.nutritionix.com/v1_1/search/' + food_name + '?results=0:1&fields=*&appId=a3692a61' +
-            '&appKey=0a4ccf5b3457817388938ef3a4ed6a34').then(function (response) {
-            $scope.calories = response.data['hits'][0]['fields']['nf_calories'];
-            $scope.serving_weight = response.data['hits'][0]['fields']['nf_serving_weight_grams'];
-            document.getElementById('calories').innerHTML = $scope.calories;
-            document.getElementById('serving_weight').innerHTML = $scope.serving_weight;
-            console.log($scope.calories);
-            console.log($scope.serving_weight);
+public class LoginActivity extends AppCompatActivity {
+
+    EditText var_username;
+    EditText var_password;
+    Button var_log_in;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.login_activity);
+
+        var_username = (EditText) findViewById(R.id.username);
+        var_password = (EditText) findViewById(R.id.password);
+        var_log_in = (Button) findViewById(R.id.log_in);
+
+        var_log_in.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String username_value = var_username.getText().toString().trim();
+                String password_value = var_password.getText().toString().trim();
+                if(username_value.isEmpty()){
+                    Toast.makeText(LoginActivity.this,"Please Enter Username", Toast.LENGTH_SHORT).show();
+                }
+                if(password_value.isEmpty()){
+                    Toast.makeText(LoginActivity.this,"Please Enter Password", Toast.LENGTH_SHORT).show();
+                }
+                if (username_value.equals("kavin") && password_value.equals("kumar")) {
+                    Toast.makeText(LoginActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
+                    Intent launchactivity = new Intent(LoginActivity.this, TranslateActivity.class);
+                    startActivity(launchactivity);
+                } else {
+                    Toast.makeText(LoginActivity.this, "Invalid Username/Password", Toast.LENGTH_SHORT).show();
+                }
+            }
         });
-        // API call to play searched keyword from watson text to speech
-        $scope.playProductName = function () {
-            let audio = new Audio();
-            audio.src = 'https://stream.watsonplatform.net/text-to-speech/api/v1/synthesize?' +
-                'username=f61d1286-72ec-4d67-a0a2-16969a62acac&password=4AmGC8jSSy5G&' +
-                'text=you have searched for ' + food_name;
-            audio.play();
-        }
     }
-});
+}
+```
+#### TranslateActivity.js
+```
+public class TranslateActivity extends AppCompatActivity {
+
+    String[] languages = {"Azerbaijan", "Albanian", "Amharic", "English", "Arabic", "Armenian",
+            "Afrikaans", "Basque", "Mongolian", "Bashkir", "German", "Tamil"};
+    String API_URL_first = "https://translate.yandex.net/api/v1.5/tr.json/translate?key=trnsl.1.1.20151023T145251Z.bf1ca7097253ff7e.c0b0a88bea31ba51f72504cc0cc42cf891ed90d2&text=";
+    String API_URL_second = "&lang=";
+    String API_URL_third = "&[format=plain]&[options=1]&[callback=set]";
+    AutoCompleteTextView text;
+    EditText var_input_language;
+    EditText var_target_language;
+    EditText var_source_text;
+    EditText translated_text;
+    Button var_translate;
+    Button var_log_out;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.translate_activity);
+
+        var_input_language = (EditText) findViewById(R.id.input_language);
+        var_target_language = (EditText) findViewById(R.id.target_language);
+        var_source_text = (EditText) findViewById(R.id.source_text);
+        translated_text = (EditText) findViewById(R.id.translated_text);
+        var_translate = (Button) findViewById(R.id.translate_button);
+        var_log_out = (Button) findViewById(R.id.log_out);
+
+        var_translate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String translation_option = meMap.get(var_input_language.getText().toString().trim()) + "-" + meMap.get(var_target_language.getText().toString().trim());
+                final OkHttpClient client = new OkHttpClient();
+                final String url = API_URL_first + var_source_text.getText().toString().trim() + API_URL_second + translation_option + API_URL_third;
+
+                try {
+                    Request request = new Request.Builder()
+                            .url(url)
+                            .build();
+                    System.out.println("**********" + url);
+                    client.newCall(request).enqueue(new Callback() {
+                        @Override
+                        public void onFailure(Call call, IOException e) {
+                            System.out.println(e.getMessage());
+                        }
+
+                        @Override
+                        public void onResponse(Call call, Response response) throws IOException {
+                            final JSONObject jsonResult;
+                            final String result = response.body().string();
+                            System.out.println("**********" + result);
+                            try {
+                                jsonResult = new JSONObject(result);
+                                JSONArray convertedTextArray = jsonResult.getJSONArray("text");
+                                final String convertedText = convertedTextArray.get(0).toString();
+                                Log.d("okHttp", jsonResult.toString());
+                                runOnUiThread(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        translated_text.setText(convertedText);
+                                    }
+                                });
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                    });
+                } catch (Exception ex) {
+                    translated_text.setText(ex.getMessage());
+
+                }
+            }
+        });
+
+        var_log_out.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent launchactivity = new Intent(TranslateActivity.this, LoginActivity.class);
+                startActivity(launchactivity);
+            }
+
+        });
+    }
+}
+```
+#### AndroidManifest.xml
+```
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.kavinkumar.icp_4">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="icp 4"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".LoginActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".TranslateActivity"/>
+    </application>
+
+</manifest>
 ```
 ### Conclusion
-Thus created a single page application to display calories, serving weight and to speak out searched item.
+Thus created a android application to translate text from given language to target language.
+
+### Bonus Questions
+#### 1. Differentiate –Linear, Framed, Relative & Constrained layouts
+LinearLayout means you can align views one by one (vertically/ horizontally).
+RelativeLayout means based on relation of views from its parents and other views.
+ConstraintLayout is similar to a RelativeLayout in that it uses relations to position and size widgets, but has additional flexibility and is easier to use in the Layout Editor.
+WebView to load html, static or dynamic pages.
+FrameLayout to load child one above another, like cards inside a frame, we can place one above another or anywhere inside the frame.
+#### 2. Differentiate –implicit and explicit intent
+Implicit intent we create inside activity 
+Explicit intent we create a call for which activity class to use
+#### 3. Do the android apps have main() 
+Android apps don't have a single entry point (there's no main() function).
+Any android app that starts a activity runs inside its limits, not in app's process.
