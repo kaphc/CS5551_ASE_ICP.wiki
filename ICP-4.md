@@ -1,5 +1,4 @@
 ## Android Translator
-### Table of Contents
 **[Bonus-Questions](#Bonus-Questions)<br>**
 ### Introduction
 Created a android application to translate given word from any language to any language.
@@ -182,7 +181,7 @@ public class TranslateActivity extends AppCompatActivity {
 ```
 ### Conclusion
 Thus created a android application to translate text from given language to target language.
-
+<a name="Bonus-Questions"/>
 ## Bonus-Questions
 #### 1. Differentiate –Linear, Framed, Relative & Constrained layouts
 LinearLayout means you can align views one by one (vertically/ horizontally).
