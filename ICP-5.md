@@ -24,8 +24,7 @@ android:value="@integer/google_play_services_version" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 * Used location service to find user's current location where and move camera to that latitude and longitude with a zoom value of 15f.
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/current_location.PNG)
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/autocompletion_2.PNG)
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/current_location.png)
 ```
 private void getDeviceLocation() {
         Log.d(TAG, "getDeviceLocation(): getting device current loction");
