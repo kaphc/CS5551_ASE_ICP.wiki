@@ -84,6 +84,6 @@ private void geoLocate() {
 ![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/usersearch.png)
 ![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/usersearch_with_latlng.png)
 ### Video
-Link to code execution - [here](https://youtu.be/2v0PZV3QzTM)
+Link to code execution - [here](https://youtu.be/ISpsuhkfNlg)
 ### Conclusion
 Thus created a android application to show user's current location and to locate map for user's search location.
