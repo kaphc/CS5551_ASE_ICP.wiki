@@ -1,6 +1,6 @@
 ## Maps
 ### Introduction
-Created a android application to display user's current location with a marker and its coordinate details(latitude and longitude).
+Created a android application to display user's current location with a marker and its coordinate details (latitude and longitude).
 ### Objectives
 * To display user's location.
 * To add marker on user's location.
@@ -62,7 +62,7 @@ textView.setText("Latitude  : " + latLng.latitude + "\nLongitude: " + latLng.lon
 * Designed a searchbox to search for a new location with autocomplete feature. Referred [here](https://github.com/googlesamples/android-play-places/tree/master/PlaceCompleteAdapter)
 ![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/autocompletion_1.png)
 ![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/autocompletion_2.png)
-* Implemented GeoLocate class to locate the location(input from user). 
+* Implemented GeoLocate class to locate the location (input from user). 
 ```
 private void geoLocate() {
         Log.d(TAG, "geoLocate(): to locate the input address in google map");
@@ -81,9 +81,9 @@ private void geoLocate() {
         }
     }
 ```
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/usersearch.PNG)
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/usersearch_with_latlng.PNG)
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/usersearch.png)
+![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/usersearch_with_latlng.png)
 ### Video
 Link to code execution - [here](https://youtu.be/2v0PZV3QzTM)
 ### Conclusion
-Thus created a android application to show user's current location and to locate the location from user.
+Thus created a android application to show user's current location and to locate map for user's search location.
