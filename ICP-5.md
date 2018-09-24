@@ -81,20 +81,7 @@ private void geoLocate() {
         }
     }
 ```
-### Screenshots
-#### Home Page
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/home.PNG)
-#### Current Location with Marker
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/current_location.PNG)
-#### Current Location with Latitude and Longitude on Marker
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/current_location_with_latlng.PNG)
-#### Auto Completion: Example-1
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/autocompletion_1.PNG)
-#### Auto Completion: Example-2
-![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/autocompletion_2.PNG)
-#### User Search Example
 ![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/usersearch.PNG)
-#### User Search Result
 ![](https://github.com/kaphc/CS5551_ASE_ICP/blob/master/ICP-5/documentation/usersearch_with_latlng.PNG)
 ### Video
 Link to code execution - [here](https://youtu.be/2v0PZV3QzTM)
