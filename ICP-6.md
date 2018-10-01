@@ -1,3 +1,3 @@
 ## Login and Register page using Ionic Framework
 ### Video
-Link to code execution - [here](https://youtu.be/ISpsuhkfNlg)
+Link to code execution - [here](https://www.youtube.com/watch?v=FZtkAs75ewI)
